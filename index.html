@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kitchen Display System (KDS) | Live Orders</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        /* CSS is copied from your previous version for consistent styling */
+
+        :root {
+
+            --new-color: #3498db;      /* Blue */
+
+            --preparing-color: #f39c12; /* Orange */
+
+            --ready-color: #2ecc71;    /* Green */
+
+            --collected-color: #95a5a6; /* Gray */
+
+            --bg-dark: #2c3e50;
+
+            --bg-light: #ecf0f1;
+
+            --card-bg: #ffffff;
+
+            --text-dark: #34495e;
+
+            --shadow: rgba(0, 0, 0, 0.1);
+
+        }
+
+
+
+        * {
+
+            box-sizing: border-box;
+
+            margin: 0;
+
+            padding: 0;
+
+        }
+
+
+
+        body {
+
+            font-family: 'Poppins', sans-serif;
+
+            background-color: var(--bg-light);
+
+            color: var(--text-dark);
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+
+        /* --- Header Styling --- */
+
+        .header {
+
+            background-color: var(--bg-dark);
+
+            color: var(--bg-light);
+
+            padding: 20px 40px;
+
+            box-shadow: 0 4px 6px var(--shadow);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+        }
+
+
+
+        .header h1 {
+
+            font-size: 1.8rem;
+
+            font-weight: 700;
+
+        }
+
+
+
+        .status-indicator {
+
+            font-size: 0.9rem;
+
+            font-weight: 600;
+
+            padding: 5px 10px;
+
+            border-radius: 5px;
+
+            background-color: var(--ready-color);
+
+            color: white;
+
+            transition: background-color 0.3s;
+
+        }
+
+        
+
+        .status-indicator.connected {
+
+            background-color: var(--ready-color);
+
+        }
+
+        
+
+        .status-indicator.disconnected {
+
+            background-color: #e74c3c; /* Red */
+
+        }
+
+
+
+
+
+        /* --- Board Container --- */
+
+        .board-container {
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 20px;
+
+            padding: 20px;
+
+            flex-grow: 1;
+
+        }
+
+
+
+        /* --- Column Styling --- */
+
+        .column {
+
+            background-color: #f7f9fb;
+
+            border-radius: 10px;
+
+            padding: 15px;
+
+            min-height: 600px; 
+
+            box-shadow: 0 2px 4px var(--shadow);
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+
+        .column h2 {
+
+            font-size: 1.2rem;
+
+            font-weight: 600;
+
+            margin-bottom: 15px;
+
+            padding-bottom: 5px;
+
+            border-bottom: 2px solid;
+
+            text-align: center;
+
+        }
+
+
+
+        /* Specific Column Colors (Border and Header Text) */
+
+        .column.new h2 { border-color: var(--new-color); color: var(--new-color); }
+
+        .column.preparing h2 { border-color: var(--preparing-color); color: var(--preparing-color); }
+
+        .column.ready h2 { border-color: var(--ready-color); color: var(--ready-color); }
+
+        .column.collected h2 { border-color: var(--collected-color); color: var(--collected-color); }
+
+
+
+        /* --- Order Card Styling --- */
+
+        .order-card {
+
+            background-color: var(--card-bg);
+
+            border-radius: 8px;
+
+            padding: 15px;
+
+            margin-bottom: 15px;
+
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+            cursor: pointer;
+
+            border-left: 5px solid;
+
+            position: relative;
+
+        }
+
+
+
+        .order-card:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 4px 8px var(--shadow);
+
+        }
+
+
+
+        /* Card Color Coding based on State (Left Border) */
+
+        .column.new .order-card { border-left-color: var(--new-color); }
+
+        .column.preparing .order-card { border-left-color: var(--preparing-color); }
+
+        .column.ready .order-card { border-left-color: var(--ready-color); }
+
+        .column.collected .order-card { border-left-color: var(--collected-color); opacity: 0.6; }
+
+
+
+        .order-card h3 {
+
+            font-size: 1.1rem;
+
+            font-weight: 700;
+
+            margin-bottom: 5px;
+
+            color: var(--text-dark);
+
+        }
+
+
+
+        .order-card p {
+
+            font-size: 0.9rem;
+
+            line-height: 1.4;
+
+            color: #555;
+
+            margin-bottom: 8px;
+
+        }
+
+
+
+        .order-card .summary {
+
+            font-style: italic;
+
+            border-bottom: 1px dotted #ccc;
+
+            padding-bottom: 5px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+
+        .order-card .notes {
+
+            background-color: #ffeaa7; /* Light yellow for notes */
+
+            padding: 5px;
+
+            border-radius: 4px;
+
+            font-size: 0.85rem;
+
+            color
